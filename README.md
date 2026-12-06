@@ -174,9 +174,14 @@ INITIAL_ADMIN_PASSWORD=your_strong_admin_password
 STM32_OPERATIONAL_DB_PATH=databases/tool_cabinet_recovery.db
 ```
 
-Use a strong, private JWT secret and administrator password. Do not commit `.env` or database files.
+Use a strong, private JWT secret and administrator password. Do not commit `.env` or private credentials.
 
-If you have the operational SQLite database, place it at the configured path. The operational database connection is configured as read-only by the backend. The database itself is not included in this repository.
+This repository includes the two original SQLite databases used by the project:
+
+- `stm32_rfid.db`: Dashboard application database containing users and transactions.
+- `databases/tool_cabinet_recovery.db`: Operational database containing users, tools, production information, maintenance records, alerts, and tool transactions.
+
+These are the original project databases, not demo copies. Their existing records and database structures are retained. The operational database connection is configured as read-only by the backend.
 
 Start the API from the repository root:
 
@@ -272,7 +277,7 @@ STM32-Based-RFID-System/
 ## 12. Current Limitations
 
 - The backend health information currently identifies the device source as simulation. A complete live serial gateway between the STM32 and backend is not implemented.
-- The operational database is an external local file and is not distributed in this repository.
+- The repository includes the original operational and dashboard SQLite databases.
 - Hardware behavior depends on the actual wiring, power supply, actuator, RFID tags/cards, and display connected to the board.
 - The physical cabinet enclosure and final industrial installation are outside the scope of the software repository.
 

@@ -244,3 +244,166 @@ button { cursor: pointer; }
   .alert-strip a { margin-left: 44px; }
   .app-footer { flex-direction: column; }
 }
+
+/* Outstanding transactions - expanded layout */
+.dashboard-grid {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+}
+
+.checkout-card {
+  width: 100%;
+  padding: 26px;
+}
+
+.checkout-card .card-heading {
+  margin-bottom: 22px;
+}
+
+.checkout-card .card-heading h2 {
+  font-size: 17px;
+}
+
+.checkout-card .card-heading p {
+  font-size: 12px;
+}
+
+.checkout-card .subtle-count {
+  font-size: 10px;
+  padding: 8px 12px;
+}
+
+.active-checkout-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.checkout-row {
+  min-width: 0;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 22px;
+  border: 1px solid #e9eef4;
+  border-radius: 10px;
+  background: #fbfcfe;
+}
+
+.checkout-row:last-of-type {
+  border-bottom: 1px solid #e9eef4;
+}
+
+.tool-avatar {
+  width: 46px;
+  height: 46px;
+  flex-shrink: 0;
+  border-radius: 10px;
+}
+
+.checkout-row > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.checkout-row strong {
+  margin-bottom: 12px;
+  color: #263b53;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.checkout-row small {
+  margin-top: 9px;
+  color: #718096;
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+.checkout-row .status-pill {
+  font-size: 10px;
+  padding: 7px 10px;
+}
+
+.checkout-note {
+  margin-top: 18px;
+  padding: 16px;
+  font-size: 12px;
+}
+
+@media (max-width: 760px) {
+  .active-checkout-list {
+    grid-template-columns: 1fr;
+  }
+
+  .checkout-card {
+    padding: 18px;
+  }
+
+  .checkout-row {
+    padding: 16px;
+    gap: 12px;
+  }
+}
+
+
+/* ===== LEONI CORPORATE BRANDING ===== */
+
+.leoni-logo {
+    width: 105px;
+    height: auto;
+    max-height: 48px;
+    object-fit: contain;
+    display: block;
+}
+
+.sidebar-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.leoni-brand-name {
+    display: flex;
+    flex-direction: column;
+    font-weight: 800;
+    font-size: 16px;
+    letter-spacing: 1px;
+}
+
+.leoni-brand-name small {
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+    margin-top: 4px;
+}
+
+.mobile-brand,
+.login-brand,
+.mobile-login-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+}
+
+
+/* LEONI logo refinement */
+.sidebar-brand .leoni-logo {
+    width: 145px;
+    max-height: 55px;
+}
+
+.sidebar-brand {
+    gap: 8px;
+}
+
+.leoni-brand-name small {
+    font-size: 8px;
+    letter-spacing: 0.6px;
+}
+
+.mobile-brand .leoni-logo {
+    width: 100px;
+    max-height: 40px;
+}
+

@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+﻿import { useState, type FormEvent } from 'react'
 import { Navigate, useNavigate } from 'react-router-dom'
 import { Activity, ArrowRight, Eye, EyeOff, LockKeyhole, UserRound } from 'lucide-react'
 import { useAuth } from '../auth/AuthContext'
@@ -31,19 +31,19 @@ export function LoginPage() {
   return (
     <main className="login-page">
       <section className="login-visual">
-        <div className="login-brand"><span className="brand-symbol"><Activity size={21} /></span><span>MAINTAIN<span className="brand-accent">IQ</span></span></div>
+        <div className="login-brand"><img src="/leoni_photo.jpg" alt="LEONI" className="leoni-logo" /><span>LEONI</span></div>
         <div className="visual-copy">
-          <span className="overline">SMART MAINTENANCE OPERATIONS</span>
+          <span className="overline">LEONI SMART TOOL MANAGEMENT</span>
           <h1>Every tool.<br />Accounted for.</h1>
-          <p>A single, reliable workspace to monitor cabinet access, track tools and keep maintenance operations moving.</p>
+          <p>A centralized workspace to monitor tool access, track inventory and manage maintenance operations at LEONI.</p>
         </div>
-        <div className="visual-foot"><span className="online-pulse" /> RFID CABINET MONITORING <span>·</span> CONTROL CENTER</div>
+        <div className="visual-foot"><span className="online-pulse" /> LEONI TOOL MANAGEMENT <span>Â·</span> CONTROL CENTER</div>
         <div className="visual-grid" />
       </section>
 
       <section className="login-panel">
         <div className="login-form-wrap">
-          <div className="mobile-login-brand"><span className="brand-symbol"><Activity size={20} /></span> MAINTAIN<span className="brand-accent">IQ</span></div>
+          <div className="mobile-login-brand"><img src="/leoni_photo.jpg" alt="LEONI" className="leoni-logo" /> LEONI</div>
           <div className="login-heading">
             <span className="overline">OPERATOR ACCESS</span>
             <h2>Welcome back</h2>
@@ -69,10 +69,11 @@ export function LoginPage() {
               {submitting ? 'Signing in...' : 'Sign in to workspace'} <ArrowRight size={17} />
             </button>
           </form>
-          <div className="login-security"><LockKeyhole size={14} /> Secure access · Individual operator accounts</div>
+          <div className="login-security"><LockKeyhole size={14} /> Secure access Â· Individual operator accounts</div>
         </div>
-        <footer className="login-footer">© {new Date().getFullYear()} MaintainIQ <span>·</span> Maintenance monitoring system</footer>
+        <footer className="login-footer">Â© {new Date().getFullYear()} LEONI <span>Â·</span> Smart Tool Management System</footer>
       </section>
     </main>
   )
 }
+

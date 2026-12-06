@@ -47,3 +47,11 @@ class TransactionOut(BaseModel):
     tool_tag: str
     action: str
     occurred_at: datetime
+class ActiveCheckoutOut(BaseModel):
+    transaction_id: int
+    tool_name: str
+    tool_reference: str
+    employee_name: str
+    purpose: str
+    checkout_time: datetime
+    expected_return_time: datetime | None

@@ -1,7 +1,63 @@
-.venv/
-__pycache__/
-*.py[cod]
+﻿# Environment variables and secrets
 .env
+.env.*
+!.env.example
+
+# Python environments
+.venv/
+.venv_c/
+
+# Python generated files
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Frontend dependencies and builds
+**/node_modules/
+**/dist/
+
+# Local databases
 *.db
-frontend/node_modules/
-frontend/dist/
+*.sqlite
+*.sqlite3
+*.db-journal
+
+# STM32 generated build output
+firmware/**/Debug/
+firmware/**/Release/
+
+# Backup and temporary files
+*.backup*
+*.bak
+*.old
+*.tmp
+*~
+**/*backup*/
+**/*_backup.*
+
+# Project-specific exclusions
+/dashboard/
+/integration_backup_20261204_012921/
+/maintenance_archive_20261204_025154/
+/professional_dashboard_backup_20261204_024902/
+/New Text Document.txt
+
+# Firmware backup directories
+firmware/Debug_backup_before_rebuild/
+firmware/.project_backup*
+
+# Local IDE workspace files
+.idea/workspace.xml
+.idea/discord.xml
+.idea/inspectionProfiles/
+.idea/modules.xml
+.idea/vcs.xml
+.idea/*.iml
+
+# Firmware generated output
+firmware/Debug/
+
+# Local recovery database
+databases/*.db

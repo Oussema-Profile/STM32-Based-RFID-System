@@ -1,4 +1,4 @@
-import { NavLink, Outlet, useLocation } from 'react-router-dom'
+﻿import { NavLink, Outlet, useLocation } from 'react-router-dom'
 import {
   Activity, AlertTriangle, ArrowLeftRight, Bell, Boxes, ChevronDown,
   ClipboardList, LayoutDashboard, LogOut, Settings, ShieldCheck, Users,
@@ -21,10 +21,7 @@ export function AppLayout() {
   return (
     <div className="app-shell">
       <aside className="sidebar">
-        <div className="sidebar-brand">
-          <span className="brand-symbol"><Activity size={20} /></span>
-          <span>MAINTAIN<span className="brand-accent">IQ</span><small>RFID CONTROL CENTER</small></span>
-        </div>
+        <div className="sidebar-brand"><img src="/leoni_photo.jpg" alt="LEONI" className="leoni-logo" /><span className="leoni-brand-name"><small>SMART TOOL MANAGEMENT SYSTEM</small></span></div>
 
         <div className="sidebar-section-label">WORKSPACE</div>
         <nav className="sidebar-nav">
@@ -52,7 +49,7 @@ export function AppLayout() {
 
       <main className="main-area">
         <header className="top-header">
-          <div className="mobile-brand"><Activity size={19} /> MAINTAIN<span className="brand-accent">IQ</span></div>
+          <div className="mobile-brand"><img src="/leoni_photo.jpg" alt="LEONI" className="leoni-logo" /></div>
           <div className="breadcrumbs"><span>Workspace</span><span className="crumb-separator">/</span><strong>{pageName}</strong></div>
           <div className="header-actions">
             <div className="header-system"><span className="online-pulse" /> <span>System status</span><strong>Demo mode</strong></div>
@@ -61,8 +58,10 @@ export function AppLayout() {
           </div>
         </header>
         <div className="page-container"><Outlet /></div>
-        <footer className="app-footer"><span>MAINTAINIQ · RFID CABINET MONITORING</span><span><ShieldCheck size={13} /> Authenticated workspace</span></footer>
+        <footer className="app-footer"><span>LEONI Â· SMART TOOL MANAGEMENT SYSTEM</span><span><ShieldCheck size={13} /> Authenticated workspace</span></footer>
       </main>
     </div>
   )
 }
+
+

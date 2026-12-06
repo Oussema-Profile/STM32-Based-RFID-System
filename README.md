@@ -204,7 +204,151 @@ Generated build files are not required in the source repository.
 
 ### Create a virtual environment
 
-From the project root:
+## Table of Contents
+
+1. [Project Overview](#1-project-overview)
+2. [Implemented System](#2-implemented-system)
+3. [Hardware Components](#3-hardware-components)
+4. [Wiring Configuration](#4-wiring-configuration)
+5. [How the System Works](#5-how-the-system-works)
+6. [Firmware Setup](#6-firmware-setup)
+7. [Backend Setup](#7-backend-setup)
+8. [Frontend Setup](#8-frontend-setup)
+9. [Screenshots and Photos](#9-screenshots-and-photos)
+10. [Testing](#10-testing)
+11. [Project Structure](#11-project-structure)
+12. [Current Limitations](#12-current-limitations)
+13. [Acknowledgements](#13-acknowledgements)
+14. [Third-Party Licenses](#14-third-party-licenses)
+
+---
+
+## 1. Project Overview
+
+The project develops an RFID-based tool cabinet intended to improve the tracking, access control, and maintenance management of **MS90387-1 cable tie tools**.
+
+The industrial use case addresses practical tool-management issues such as misplaced tools, unclear responsibility during shift handovers, limited usage traceability, and the need to identify tools that require maintenance.
+
+The repository contains an STM32 firmware project, a FastAPI backend, and a React/TypeScript dashboard.
+
+### Main objectives
+
+- Identify authorized users using RFID badges.
+- Identify tools using RFID tags.
+- Control cabinet access through the embedded controller and servo mechanism.
+- Provide visual and audible feedback using LEDs, a buzzer, and the display.
+- Record tool-related activity in the software system.
+- Present tool, transaction, alert, and maintenance information through a web dashboard.
+
+## 2. Implemented System
+
+The current repository implementation is based on the following architecture:
+
+### System Architecture
+
+![STM32 RFID Smart Tool Cabinet - Technical Architecture](docs/images/system-architecture.png)
+
+### System photos
+
+
+
+## 3. Hardware Components
+
+| Component | Purpose |
+|---|---|
+| B-L475E-IOT01A2 development board (STM32L475VGTx) | Main controller for RFID handling and cabinet logic |
+| MFRC522 RFID module | Reads RFID cards/tags through SPI |
+| RFID cards/tags | Identify authorized users and tracked tools |
+| Servo motor | Operates the cabinet locking mechanism |
+| Green LED | Indicates an allowed / available state |
+| Red LED | Indicates a denied or maintenance-related state |
+| Buzzer | Provides audible alerts and feedback |
+| LCD interface | Displays prompts and system messages |
+| Connecting wires and power supply | Electrical connections and power for the prototype |
+
+**Important:** Verify the exact LCD module, servo model, buzzer voltage, and power-supply ratings against the physical prototype before reproducing the circuit. Do not power a servo or other high-current load directly from an STM32 GPIO pin.
+
+
+
+## 4. Wiring Configuration
+
+The following pin assignments are taken from the current firmware configuration.
+
+| Function | STM32 pin / peripheral |
+|---|---|
+| MFRC522 chip select (CS / SDA) | PA2 |
+| Green LED | PA3 |
+| MFRC522 reset (RST) | PA4 |
+| SPI1 clock (SCK) | PA5 |
+| SPI1 master-in / slave-out (MISO) | PA6 |
+| SPI1 master-out / slave-in (MOSI) | PA7 |
+| Red LED | PB2 |
+| Buzzer | PB4 |
+| USART1 TX | PB6 |
+| USART1 RX | PB7 |
+| I2C1 SCL | PB8 |
+| I2C1 SDA | PB9 |
+| Servo PWM | PA15 (TIM2_CH1) |
+
+### Connection notes
+
+- Connect the MFRC522 to the STM32 using the SPI1 signals and the configured chip-select and reset pins.
+- Check the MFRC522 module's supply-voltage requirements before connecting it.
+- The servo signal is generated using the configured timer PWM output. Use a suitable external supply if required, with a common ground.
+- USART1 is configured for serial communication at **115200 baud, 8 data bits, no parity, and 1 stop bit (8N1)**.
+- I2C1 is configured on PB8/PB9 for the display/interface hardware used by the firmware.
+
+
+## 5. How the System Works
+
+The current firmware implements the following general workflow:
+
+1. The RFID reader scans a presented card/tag.
+2. The STM32 firmware checks the scanned identifier against the identifiers configured in the firmware.
+3. The controller applies the access and tool-handling logic.
+4. The servo mechanism operates the cabinet lock when access is authorized.
+5. LEDs, the buzzer, and the display provide status and warning feedback.
+6. The firmware uses USART1 to exchange RFID-related messages with an external system.
+
+The firmware includes separate handling for user identification and tool identification. Tool scanning is tied to the cabinet access state. After successful RFID authentication, the cabinet unlocks for 30 seconds and then automatically relocks.
+
+### Software dashboard
+
+The web application provides views for authentication, dashboard information, tools, transactions, active checkouts, alerts, and maintenance records.
+
+
+
+
+
+## 6. Firmware Setup
+
+### Requirements
+
+- STM32CubeIDE
+- STM32CubeMX (if configuration changes are needed)
+- ST-LINK-compatible programming/debugging connection
+- B-L475E-IOT01A2 development board
+
+### Project configuration
+
+Open the firmware project in STM32CubeIDE. The active CubeMX configuration is:
+
+```text
+firmware/STM32-RFID-Firmware.ioc
+```
+
+Build the project in STM32CubeIDE, connect the board using the supported ST-LINK interface, and flash the generated firmware.
+
+
+
+## 7. Backend Setup
+
+### Requirements
+
+- Python 3.10 or a compatible version supported by the dependencies
+- pip
+
+From the repository root, create and activate a virtual environment:
 
 ```powershell
 python -m venv .venv

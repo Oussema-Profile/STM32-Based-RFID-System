@@ -1,7 +1,44 @@
+# Python
 .venv/
 __pycache__/
 *.py[cod]
+*.log
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Environment and secrets
 .env
+.env.*
+!.env.example
+
+# Databases and local data
 *.db
+*.sqlite
+*.sqlite3
+
+# Frontend
 frontend/node_modules/
 frontend/dist/
+
+# IDE and editor
+.idea/
+.vscode/
+
+# STM32CubeIDE build output
+**/Debug/
+**/Release/
+
+# Backups and temporary files
+*.backup*
+*.before_*
+*.bak*
+*.tmp
+*_backup*/
+*_archive*/
+
+# Generated files
+**/__pycache__/
+
+# STM32 documentation manuals
+*.chm

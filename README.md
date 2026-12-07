@@ -2,9 +2,6 @@
 
 **An RFID-Based Intelligent Cabinet for Tool Tracking and Maintenance Management**
 
-**LEONI Internship Project - Production Technology Department**
-**Internship period:** 01 August 2025 - 30 August 2025
-
 ---
 
 ## Table of Contents
@@ -633,7 +630,3 @@ Special thanks to **Mr. Rami Attia** for his guidance and support, and to the LE
 The firmware repository includes STMicroelectronics software components and their associated license files.
 
 Preserve the original license notices and consult the applicable license files before redistributing or modifying third-party components.
-
----
-
-**Developed as an internship project at LEONI Tunisia.**

@@ -619,12 +619,6 @@ Local environment files, databases containing operational records, Python virtua
 - Hardware operation depends on the actual wiring, power supply, RFID tags, servo and display.
 - The final industrial cabinet enclosure and production installation are outside the scope of this software repository.
 
-## 13. Acknowledgements
-
-This project was carried out during an internship at **LEONI, Menzel Hayet site, Production Technology Department**, from **01 August 2025 to 30 August 2025**.
-
-Special thanks to **Mr. Rami Attia** for his guidance and support, and to the LEONI collaborators who contributed to the internship experience.
-
 ## Author
 
 **Oussema Elloumi** - [LinkedIn](https://www.linkedin.com/in/oussema-elloumi-605b33307/) - [email](oussema.elloumi@enetcom.u-sfax.tn)

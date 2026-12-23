@@ -625,8 +625,6 @@ This project was carried out during an internship at **LEONI, Menzel Hayet site,
 
 Special thanks to **Mr. Rami Attia** for his guidance and support, and to the LEONI collaborators who contributed to the internship experience.
 
-## 14. Third-Party Licenses
+## Author
 
-The firmware repository includes STMicroelectronics software components and their associated license files.
-
-Preserve the original license notices and consult the applicable license files before redistributing or modifying third-party components.
+**Oussema Elloumi** - [LinkedIn](https://www.linkedin.com/in/oussema-elloumi-605b33307/) - [email](oussema.elloumi@enetcom.u-sfax.tn)
